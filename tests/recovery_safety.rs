@@ -8,6 +8,20 @@ use safepoint::core::tree::{FileEntry, TreeManifest};
 use tempfile::TempDir;
 
 #[test]
+fn checkpoint_ids_keep_the_existing_lowercase_hex_format() {
+    let temp = TempDir::new().unwrap();
+    let store = ObjectStore::new(&temp.path().join(".safepoint")).unwrap();
+    let path = temp.path().join("draft.txt");
+    let expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    fs::write(&path, b"abc").unwrap();
+    let (hash, size) = store.write_file(&path).unwrap();
+    assert_eq!(hash, expected);
+    assert_eq!(size, 3);
+    assert_eq!(store.write_blob(b"abc").unwrap(), expected);
+    assert_eq!(store.read_blob(expected).unwrap(), b"abc");
+}
+
+#[test]
 fn unavailable_checkpoint_content_does_not_change_workspace() {
     for corrupt in [false, true] {
         let temp = TempDir::new().unwrap();

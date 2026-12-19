@@ -7,17 +7,14 @@ repository = "https://github.com/yuri-rod/agent-safepoint"
 license = "MIT"
 
 [dependencies]
-clap = { version = "4.5", features = ["derive", "cargo"] }
-clap_complete = "4.5"
+clap = { version = "4.6", features = ["derive", "cargo"] }
+clap_complete = "4.6"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-sha2 = "0.10"
+sha2 = "0.11"
 hex = "0.4"
 chrono = { version = "0.4", features = ["serde"] }
 ignore = "0.4"
-similar = { version = "2.6", features = ["inline"] }
-colored = "2.1"
-tempfile = "3.10"
-
-[dev-dependencies]
-tempfile = "3.10"
+similar = { version = "3.3", features = ["inline"] }
+colored = "3.1"
+tempfile = "3.27"

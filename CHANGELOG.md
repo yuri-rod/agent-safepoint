@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Upgrade SHA-2 and diff dependencies while preserving lowercase checkpoint IDs and compatibility with existing journals.
+
 ## 0.1.3 - 2026-10-28
 
 - Reject transcript files on read or UTF-8 decoding errors instead of silently

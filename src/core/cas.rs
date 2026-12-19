@@ -28,7 +28,7 @@ impl ObjectStore {
     }
 
     pub fn write_blob(&self, data: &[u8]) -> io::Result<String> {
-        let hash = format!("{:x}", Sha256::digest(data));
+        let hash = hex::encode(Sha256::digest(data));
         let path = self.object_path(&hash);
 
         if path.exists() {
@@ -65,7 +65,7 @@ impl ObjectStore {
             total_bytes += n as u64;
         }
 
-        let hash = format!("{:x}", hasher.finalize());
+        let hash = hex::encode(hasher.finalize());
         let dest_path = self.object_path(&hash);
 
         if !dest_path.exists() {
@@ -132,7 +132,7 @@ impl ObjectStore {
             digest.update(&buffer[..count]);
             output.write_all(&buffer[..count])?;
         }
-        if format!("{:x}", digest.finalize()) != hash {
+        if hex::encode(digest.finalize()) != hash {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
                 format!("Object {hash} failed SHA-256 verification"),

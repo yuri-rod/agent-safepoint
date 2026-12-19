@@ -45,7 +45,7 @@ impl TreeManifest {
                 hasher.update(target.as_bytes());
             }
         }
-        self.tree_hash = format!("{:x}", hasher.finalize());
+        self.tree_hash = hex::encode(hasher.finalize());
         self.total_files = self.entries.len();
         self.total_bytes = self.entries.values().map(|e| e.size).sum();
     }
@@ -106,7 +106,7 @@ impl TreeManifest {
                     Ok(t) => t.to_string_lossy().replace('\\', "/"),
                     Err(_) => continue,
                 };
-                let hash = format!("{:x}", Sha256::digest(target.as_bytes()));
+                let hash = hex::encode(Sha256::digest(target.as_bytes()));
                 manifest.entries.insert(
                     rel_path.clone(),
                     FileEntry {

@@ -17,7 +17,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -29,12 +29,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -o pipefail
-          git diff --name-only -z "${BASE_SHA}...HEAD" -- '*.rs' |
+          git diff --diff-filter=ACMR --name-only -z "${BASE_SHA}...HEAD" -- '*.rs' |
             while IFS= read -r -d '' rust_file; do
               rustfmt --check --edition 2021 "$rust_file"
             done
 
       - name: Run clippy and tests
         run: |
-          cargo clippy --all-targets --all-features -- -D warnings
-          cargo test --verbose
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          cargo test --locked --verbose
